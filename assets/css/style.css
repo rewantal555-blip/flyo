@@ -1,0 +1,24 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap');
+/* Css Variables */
+:root {
+  --primary-color: seagreen;
+  --secondary-color: #777; 
+  --primary-font: "inter", sans-serif;
+  --secondary-font: "Outfit", sans-serif;
+}
+/* Global styles */
+html{
+    scroll-behavior:smooth;
+}
+body {
+  font-family: var(--primary-font);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ul{
+    list-style-type: none;
+    padding: 0;
+}
+/* Custom styles */

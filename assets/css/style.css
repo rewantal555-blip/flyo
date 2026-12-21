@@ -2,12 +2,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&display=swap');
 /* Css Variables */
 :root {
-  --primary-color: seagreen;
+  --primary-color: rgb(38, 126, 76);
   --secondary-color: #777; 
+  --text-color:black;
   --primary-font: "inter", sans-serif;
   --secondary-font: "Outfit", sans-serif;
 }
 /* Global styles */
+*{
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+}
 html{
     scroll-behavior:smooth;
 }
@@ -21,4 +27,70 @@ ul{
     list-style-type: none;
     padding: 0;
 }
+a {
+  text-decoration:none;
+}
 /* Custom styles */
+
+
+
+
+/* Navbar */
+header {
+    width: 100%;
+    padding: 20px 8%;
+    background-color: var(--background-color);
+    
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.active{
+  border-radius: 10px;
+    background-color: seagreen;
+    padding: 6px;
+    color: white !important; 
+    font-weight:bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    background-color: #eeeeeef1;
+    padding: 20px 15px;
+    border-radius: 12px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.contact-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.contact-btn:hover {
+    background-color: #246b45;
+}

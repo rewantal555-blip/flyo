@@ -32,7 +32,13 @@
 <ul class="nav-links">
     <li><a href="#home" class="active">Home</a></li>
     <li><a href="#destinations">Destinations</a></li>
-    <li><a href="#services">Services</a></li>
+    <li class="dropdown"><button class="dropdown-toggle" id="service">Services</button>
+      <ul class="dropdown-menu"  id="servicesMenu">
+        <li><a href="#planner">Plan a Trip</a></li>
+        <li><a href="#budget">Budget Calculator</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
+      </ul>
+    </li>
     <li><a href="#my-trips">My Trips</a></li>
     <li><a href="#about">About Us</a></li>
 </ul>
@@ -71,5 +77,6 @@
           });
         });
     </script>
+    <script src="./js/script.js"></script>
   </body>
 </html>

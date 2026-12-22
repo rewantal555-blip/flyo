@@ -255,4 +255,8 @@ li .service-links {
   font-weight: bold;
   box-shadow: 0 0 10px var(--primary-color);
 }
+.hero-content .btn:hover {
+  background-color: #246b45;
+  transform: translateY(-3px);
+}
 

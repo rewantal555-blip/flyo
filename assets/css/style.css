@@ -36,17 +36,12 @@ a {
 header {
   width: 100%;
   padding: 20px 8%;
-  background-color: var(--background-color);
-}
-
-.navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-
 .logo {
-  font-size:2rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--primary-color);
 }
@@ -57,24 +52,41 @@ header {
   color: white !important;
   font-weight: bold;
 }
+header nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+.menu-toggle {
+  display: none;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+  border: 3px solid var(--primary-color);
+  padding: 0px 5px;
+  color: var(--primary-color);
+}
 
 .nav-links {
   display: flex;
   gap: 30px;
-  background-color: #eeeeeef1;
+  background-color: #efefef;
   padding: 20px;
   border-radius: 12px;
+  margin: auto;
 }
 
 .nav-links a {
   color: var(--text-color);
   font-size: 15px;
   transition: 0.3s;
+  font-weight: 400;
 }
 
 .nav-links a:hover {
   color: var(--primary-color);
 }
+
 #service {
   border: none;
 }
@@ -107,12 +119,45 @@ li .service-links {
 .service-links li:hover {
   display: block;
 }
+@media screen and (max-width: 991px) {
+  header nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #efefef;
+    padding: 20px;
+    z-index: 1000;
+  }
+
+  header nav.show {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+  .contact-btn {
+    border-radius: 0;
+    width: 100%;
+    text-align: center;
+  }
+}
 /* Services Dropdown */
 .dropdown {
   position: relative;
 }
-.dropdown button:hover{
-    color: var(--primary-color);
+.dropdown button:hover {
+  color: var(--primary-color);
 }
 .dropdown-toggle {
   background: none;
@@ -127,9 +172,9 @@ li .service-links {
   position: absolute;
   top: 40px;
   left: 0;
-  background-color: #eeeeeef1;
+  background-color: #efefef;
   min-width: 200px;
-  padding: 10px ;
+  padding: 10px;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   z-index: 100;
@@ -142,12 +187,10 @@ li .service-links {
 }
 
 .dropdown-menu li a:hover {
-  background-color:rgb(245, 240, 240);
+  background-color: rgb(245, 240, 240);
   color: var(--primary-color);
 }
 
 .dropdown-menu.show {
   display: block;
 }
-
-

@@ -47,7 +47,7 @@ header {
 }
 .active {
   border-radius: 10px;
-  background-color: seagreen;
+  background-color: var(--primary-color);
   padding: 6px;
   color: white !important;
   font-weight: bold;
@@ -194,3 +194,65 @@ li .service-links {
 .dropdown-menu.show {
   display: block;
 }
+/* Start Hero Section */
+#home .hero {
+  position: relative;
+  height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f5f5f5;
+  background-image: url("../images/hero-bg.webp");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 100%;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+} 
+.hero-content {
+  position: relative;
+  z-index:1;
+  text-align: center;
+  padding: 100px 20px;
+  color:white;
+  max-width: 800px;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  line-height: 1.2;
+   font-weight: 700;
+   font-family: var(--secondary-font);
+}
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  line-height: 1.7;
+
+}
+.hero-content span {
+ color: var(--primary-color);
+    font-weight: bold;
+    font-size: 4rem;
+    text-shadow: 2px 4px 10px rgb(3 3 3);
+    font-style: italic;
+}
+.hero-content .btn {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: bold;
+  box-shadow: 0 0 10px var(--primary-color);
+}
+

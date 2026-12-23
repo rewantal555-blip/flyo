@@ -3,7 +3,7 @@
 /* Css Variables */
 :root {
   --primary-color: rgb(38, 126, 76);
-  --secondary-color: #777;
+  --secondary-color: #4F4F4F;
   --text-color: black;
   --primary-font: "inter", sans-serif;
   --secondary-font: "Outfit", sans-serif;
@@ -31,7 +31,22 @@ a {
   text-decoration: none;
 }
 /* Custom styles */
-
+.section-content {
+  padding-bottom: 40px;
+  text-align: center;
+}
+.section-heading {
+ color: var(--primary-color);
+    font-weight: bold;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+.section-para {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+}
 /* Navbar */
 header {
   width: 100%;
@@ -221,7 +236,7 @@ li .service-links {
   position: relative;
   z-index:1;
   text-align: center;
-  padding: 100px 20px;
+  padding: 100px 20px 50px;
   color:white;
   max-width: 800px;
 }
@@ -241,7 +256,7 @@ li .service-links {
 .hero-content span {
  color: var(--primary-color);
     font-weight: bold;
-    font-size: 4rem;
+    font-size: 3rem;
     text-shadow: 2px 4px 10px rgb(3 3 3);
     font-style: italic;
 }
@@ -254,9 +269,55 @@ li .service-links {
   transition: 0.3s;
   font-weight: bold;
   box-shadow: 0 0 10px var(--primary-color);
+  margin-top: 30px;
 }
 .hero-content .btn:hover {
   background-color: #246b45;
   transform: translateY(-3px);
+}
+/* make the hero section responsive */
+@media screen and (max-width:767px) {
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+  #home .hero {
+    height: 70vh;
+  }
+}
+/* Start How flyo works section */
+#features {
+  padding: 80px 8%;
+}
+
+ .feature {
+     text-align: center;
+    padding: 20px;
+    transition: 0.3s;
+    background-color: #efefef;
+    border-radius: 6px;
+    box-shadow: 0px 0px 7px var(--primary-color);
+    transition: 0.3s;
+}
+.feature:hover{
+transform: translatey(-10px);
+}
+.container-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+ .feature svg {
+  font-size: 40px;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+ .feature h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+ .feature p {
+  font-size: 1rem;
+  color: var(--secondary-color);
 }
 

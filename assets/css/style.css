@@ -32,13 +32,13 @@ a {
 }
 /* Custom styles */
 .section-content {
-  padding-bottom: 40px;
+  padding-bottom: 30px;
   text-align: center;
 }
 .section-heading {
   color: var(--primary-color);
   font-weight: bold;
-  font-size: 2.5rem;
+  font-size: 2rem;
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 20px;
@@ -329,6 +329,28 @@ li .service-links {
 #destinations {
   background-color: #eee;
 }
+#destinations .destination-filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+  margin-top:-35px;
+}
+@media screen and (max-width:767px) {
+  #destinations .destination-filters {
+    flex-direction: column;
+    font-size:18px;
+  }
+}
+#destinations .destination-filters input[type = "text"],#destinations .destination-filters select {
+padding: 15px;
+border-radius: 12px;
+border: 1px solid #ddd;
+color: #4f4f4f;
+font-size: 1.1rem;
+width: 100%;
+}
 #destinations .card {
   text-align: center;
   height: 100%;
@@ -352,16 +374,20 @@ li .service-links {
 #destinations .card-body p {
   color: var(--secondary-color);
   line-height: 1.7;
-  /* height: 81px; */
 }
 
 #destinations .card-body svg {
   color: var(--primary-color);
 }
+ #destinations .card-body .destination-budget span  span{
+  font-weight: 600;
+  color: var(--primary-color);
+ }
 
 #destinations .card .btn {
   color:#604D2E;
   margin-top: 5px;
+  font-weight:600;
 }
 #destinations .card .btn svg {
   margin-left:50px;

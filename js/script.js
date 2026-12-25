@@ -39,3 +39,36 @@ document.addEventListener("click", (event) => {
     navElement.classList.remove("show");
   }
 });
+// Destinations section
+// get destination search , filter region and type ids
+const destinationSearch = document.getElementById("destinationSearch");
+const regionFilter = document.getElementById("regionFilter");
+const typeFilter = document.getElementById("typeFilter");
+const cards = document.querySelectorAll(".card");
+//  Add filter function
+function filterDestinations () {
+    // To get the Value from user
+ const searchValue = destinationSearch.value.toLowerCase().trim();
+ const selectedRegion = regionFilter.value;
+ const selectedType = typeFilter.value;
+//  to loop in every card
+ cards.forEach((card) => {
+   const destinationName = card.querySelector(".card-title").textContent.toLowerCase();
+   const destinationRegion = card.dataset.region;
+   const destinationType = card.dataset.type;
+//    Filter condition
+const matchesSearch = destinationName.includes(searchValue);
+const matchesRegion = selectedRegion === "" || selectedRegion === destinationRegion;
+const matchesType = selectedType ==="" || selectedType === destinationType;
+if (matchesSearch && matchesRegion && matchesType) {
+  card.style.display = "";
+} else {
+  card.style.display = "none";
+}
+ });
+}
+destinationSearch.addEventListener("input", filterDestinations);
+
+regionFilter.addEventListener("change", filterDestinations);
+
+typeFilter.addEventListener("change", filterDestinations);

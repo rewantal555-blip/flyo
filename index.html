@@ -125,9 +125,33 @@
             world.
           </p>
         </div>
+          <!-- Search and Filters -->
+    <div class="destination-filters">
+
+      <input
+        type="text"
+        id="destinationSearch"
+        placeholder="Search destinations..."
+      >
+
+      <select id="regionFilter">
+        <option value="">All Regions</option>
+        <option value="Europe">Europe</option>
+        <option value="Asia">Asia</option>
+        <option value="Africa">Africa</option>
+      </select>
+
+      <select id="typeFilter">
+        <option value="">All Travel Types</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Culture">Culture</option>
+        <option value="Relaxation">Relaxation</option>
+      </select>
+
+    </div>
         <div class="row">
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card">
+            <div class="card"  data-region="Africa" data-type="Culture">
               <img
                 src="assets/images/cairo1.webp"
                 alt="Tourists ride camels across the sandy desert near the pyramids of Giza, with local riders guiding them beneath a partly cloudy sky."
@@ -140,7 +164,7 @@
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                  <span>Average Budget: £60 / day</span>
+                   <span>Average Budget: <span>£60 / day</span></span>
                 </div>
               </div>
               <button class="btn">
@@ -150,7 +174,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card">
+            <div class="card"  data-region="Asia" data-type="Culture">
               <img
                 src="assets/images/istanbul.webp"
                 alt="The domes and tall minarets of the Süleymaniye Mosque rise above historic buildings and a hillside in Istanbul, while boats rest along the waterfront beneath a bright blue sky and fluffy clouds."
@@ -163,7 +187,7 @@
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                  <span>Average Budget: £60 / day</span>
+                  <span>Average Budget: <span>£60 / day</span></span>
                 </div>
               </div>
               <button class="btn">
@@ -173,7 +197,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card">
+            <div class="card" data-region="Europe" data-type="Culture">
               <img
                 src="assets/images/london.webp"
                 alt="The Palace of Westminster and Elizabeth Tower, also known as Big Ben, rise above Westminster Bridge in London, with red buses and vehicles crossing beneath a bright, partly cloudy sky."
@@ -181,12 +205,12 @@
               <div class="card-body">
                 <h5 class="card-title">London, UK</h5>
                 <p class="card-text">
-                  Discover iconic landmarks, beautiful streets and The vibrant
+                  Discover iconic landmarks, beautiful streets and the vibrant
                   city
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                  <span>Average Budget: £150 / day</span>
+                  <span>Average Budget: <span>£60 / day</span></span>
                 </div>
               </div>
               <button class="btn">
@@ -196,7 +220,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card">
+            <div class="card" data-region="Europe" data-type="Culture">
               <img
                 src="assets/images/barcelona.webp"
                 alt=" Lovely city with lively streets in Barcelona "
@@ -209,7 +233,7 @@
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                  <span>Average Budget: £60 / day</span>
+                  <span>Average Budget: <span>£60 / day</span></span>
                 </div>
               </div>
               <button class="btn">
@@ -219,7 +243,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card">
+            <div class="card" data-region="Europe" data-type="Relaxation">
               <img
                 src="assets/images/crete.webp"
                 alt="Fascinating seaview with lovely clear blue water and crystal sands in crete, Athens"
@@ -232,7 +256,7 @@
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                  <span>Average Budget: £100 / day</span>
+                   <span>Average Budget: <span>£60 / day</span></span>
                 </div>
               </div>
               <button class="btn">
@@ -242,7 +266,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card">
+            <div class="card" data-region="Europe" data-type="Adventure">
               <img
                 src="assets/images/rome.webp"
                 alt="The domes and tall minarets of the Süleymaniye Mosque rise above historic buildings and a hillside in Istanbul, while boats rest along the waterfront beneath a bright blue sky and fluffy clouds."
@@ -255,13 +279,13 @@
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                  <span>Average Budget: £60 / day</span>
+                  <span>Average Budget: <span>£60 / day</span></span>
                 </div>
               </div>
-              <button class="btn">
+              <a class="btn" href="destinations.html">
                 Explore More
                 <span><i class="fa-solid fa-arrow-right"></i></span>
-              </button>
+              </a>
             </div>
           </div>
         </div>

@@ -152,7 +152,7 @@ const destinations = {
       "Enjoy stunning architecture, beautiful beaches, lively streets, and delicious Spanish cuisine.",
     bestTime: "May to June, September to October",
     dailyBudget: "£120",
-    travelType: "Beach",
+    travelType: "Adventure",
     attractions: [
       "Sagrada Familia",
       "Park Güell",

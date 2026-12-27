@@ -497,11 +497,15 @@ li .service-links {
 .destination-attractions ul {
   color: var(--secondary-color);
   line-height: 2;
-  margin: 0;
+  margin: 0 auto;
+  width: 200px;
+ 
 }
 .destination-attractions ul li:hover {
-  background-color: #604c2e;
-  color: white;
+ /* color: #604c2e; */
+font-weight: bolder;
+font-size: 1.5rem;
+  /* background-color: white; */
 }
 
 /* Plan a Trip Button */

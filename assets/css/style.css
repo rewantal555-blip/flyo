@@ -335,21 +335,22 @@ li .service-links {
   align-items: center;
   gap: 30px;
   padding: 20px;
-  margin-top:-35px;
+  margin-top: -35px;
 }
-@media screen and (max-width:767px) {
+@media screen and (max-width: 767px) {
   #destinations .destination-filters {
     flex-direction: column;
-    font-size:18px;
+    font-size: 18px;
   }
 }
-#destinations .destination-filters input[type = "text"],#destinations .destination-filters select {
-padding: 15px;
-border-radius: 12px;
-border: 1px solid #ddd;
-color: #4f4f4f;
-font-size: 1.1rem;
-width: 100%;
+#destinations .destination-filters input[type="text"],
+#destinations .destination-filters select {
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  color: #4f4f4f;
+  font-size: 1.1rem;
+  width: 100%;
 }
 #destinations .card {
   text-align: center;
@@ -367,8 +368,8 @@ width: 100%;
   border-bottom: 1px solid #ddd;
 }
 .card-title {
-  font-weight:bold;
-  color:#604D2E;
+  font-weight: bold;
+  color: #604d2e;
 }
 
 #destinations .card-body p {
@@ -379,21 +380,140 @@ width: 100%;
 #destinations .card-body svg {
   color: var(--primary-color);
 }
- #destinations .card-body .destination-budget span  span{
+#destinations .card-body .destination-budget span span {
   font-weight: 600;
   color: var(--primary-color);
- }
+}
 
 #destinations .card .btn {
-  color:#604D2E;
+  color: #604d2e;
   margin-top: 5px;
-  font-weight:600;
+  font-weight: 600;
 }
 #destinations .card .btn svg {
-  margin-left:50px;
+  margin-left: 50px;
 }
 /* Add hover effect to the right-arrow */
 /* #destinations .card .btn svg:hover {
   transform: translateX(5px);
 } */
-/* Destination Details Desplay*/
+/* Destination Details Display*/
+/* Hero Image */
+.destination-content {
+  padding: 35px 8%;
+  background-color: #eee;
+  text-align: center;
+}
+.destination-hero {
+  position: relative;
+  width: 100%;
+  margin-bottom: 40px;
+  height: 450px;
+}
+.destination-hero img {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: fill;
+}
+.destination-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  color: white;
+  border-radius: 15px;
+}
+.destination-overlay h1 {
+  font-family: var(--secondary-font);
+  font-size: 45px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.destination-overlay p {
+  font-size: 20px;
+  margin: 0;
+}
+/* Description */
+.destination-details {
+  margin-bottom: 30px;
+  background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
+  padding: 25px;
+  border-radius: 5px;
+}
+.destination-content h2 {
+  color: #604c2e;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+.destination-details p {
+  color: var(--secondary-color);
+  line-height: 1.8;
+  font-weight: 500;
+}
+.destination-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin-bottom: 40px;
+  text-align: center;
+  gap: 20px;
+}
+.info-item {
+  background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+.info-item:first-child {
+  font-size: 1.5rem;
+}
+.info-item svg {
+  font-size: 28px;
+  color: var(--primary-color);
+  margin-right: 15px;
+}
+.info-item h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.info-item p {
+  color: var(--secondary-color);
+  margin-bottom: 0;
+  font-weight: 500;
+}
+.destination-attractions {
+  background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
+  padding: 25px 25px 15px;
+  border-radius: 5px;
+}
+
+.destination-attractions ul {
+  color: var(--secondary-color);
+  line-height: 2;
+  margin: 0;
+}
+.destination-attractions ul li:hover {
+  background-color: #604c2e;
+  color: white;
+}
+
+/* Plan a Trip Button */
+.destination-action {
+  margin-top: 30px;
+}
+.destination-action .btn {
+  color: white;
+  background-color: var(--primary-color);
+  padding: 10px 20px;
+}
+.destination-action .btn:hover {
+  background-color: #246b45;
+  transform: translateY(-3px);
+}

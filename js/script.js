@@ -71,13 +71,11 @@ function filterDestinations() {
   });
 }
 if (destinationSearch && regionFilter && typeFilter) {
-
   destinationSearch.addEventListener("input", filterDestinations);
 
   regionFilter.addEventListener("change", filterDestinations);
 
   typeFilter.addEventListener("change", filterDestinations);
-
 }
 // destintion page
 const destinations = {
@@ -95,6 +93,18 @@ const destinations = {
       "Egyptian Museum",
       "Khan El Khalili",
       "Cairo Citadel",
+       "Al-Azhar Park"
+    ],
+    localExperiences: [
+      "Enjoy a traditional Egyptian meal.",
+      "Take a relaxing Nile River cruise.",
+      "Explore the traditional Khan El Khalili market.",
+    ],
+
+    travelTips: [
+      "Carry cash for local markets.",
+      "Wear comfortable shoes when exploring historic sites.",
+      "Visit the pyramids early to avoid the heat.",
     ],
   },
 
@@ -112,6 +122,19 @@ const destinations = {
       "Blue Mosque",
       "Topkapi Palace",
       "Grand Bazaar",
+       "Galata Tower",
+      "Bosphorus Strait"
+    ],
+    localExperiences: [
+      "Enjoy a traditional Turkish breakfast.",
+      "Take a scenic Bosphorus cruise.",
+      "Explore local Turkish markets and cafes.",
+    ],
+
+    travelTips: [
+      "Wear comfortable shoes for walking.",
+      "Try traditional Turkish street food.",
+      "Use public transportation to explore the city.",
     ],
   },
 
@@ -124,7 +147,19 @@ const destinations = {
     bestTime: "April to June, September to October",
     dailyBudget: "£130",
     travelType: "Adventure",
-    attractions: ["Colosseum", "Trevi Fountain", "Vatican City", "Roman Forum"],
+    attractions: ["Colosseum", "Trevi Fountain", "Vatican City", "Roman Forum","Pantheon",
+      "Piazza Navona"],
+    localExperiences: [
+      "Taste authentic Italian pizza and pasta.",
+      "Enjoy traditional Italian coffee.",
+      "Explore the charming streets of Trastevere.",
+    ],
+
+    travelTips: [
+      "Book tickets for popular attractions in advance.",
+      "Carry comfortable walking shoes.",
+      "Visit popular landmarks early in the morning.",
+    ],
   },
 
   london: {
@@ -141,6 +176,19 @@ const destinations = {
       "Tower Bridge",
       "Buckingham Palace",
       "British Museum",
+      "Tower of London",
+      "Hyde Park"
+    ],
+    localExperiences: [
+      "Enjoy a traditional British afternoon tea.",
+      "Take a relaxing Thames River cruise.",
+      "Explore London's famous street markets.",
+    ],
+
+    travelTips: [
+      "Use contactless payment for public transportation.",
+      "Carry an umbrella because the weather can change quickly.",
+      "Book popular attractions in advance.",
     ],
   },
 
@@ -155,9 +203,22 @@ const destinations = {
     travelType: "Adventure",
     attractions: [
       "Sagrada Familia",
-      "Park Güell",
+      "Park Guell",
       "Gothic Quarter",
+      "Casa Batllo",
       "Barceloneta Beach",
+      "Montjuic"
+    ],
+    localExperiences: [
+      "Enjoy traditional Spanish tapas.",
+      "Relax on the beautiful Mediterranean beaches.",
+      "Explore Barcelona's colorful streets and architecture.",
+    ],
+
+    travelTips: [
+      "Book Sagrada Familia tickets in advance.",
+      "Keep your belongings secure in crowded areas.",
+      "Visit the beach during the warmer months.",
     ],
   },
 
@@ -175,6 +236,19 @@ const destinations = {
       "Elafonissi Beach",
       "Knossos Palace",
       "Samaria Gorge",
+      "Chania Old Harbor",
+      "Rethymno Old Town"
+    ],
+    localExperiences: [
+      "Relax on beautiful Mediterranean beaches.",
+      "Taste traditional Cretan food.",
+      "Explore charming villages and local markets.",
+    ],
+
+    travelTips: [
+      "Rent a car to explore different parts of the island.",
+      "Bring comfortable shoes for outdoor activities.",
+      "Carry sunscreen and stay hydrated during summer.",
     ],
   },
 };
@@ -186,22 +260,47 @@ console.log(destinations[destinationId]);
 // Get destination data
 const destination = destinations[destinationId];
 // Display destination details
-if (destination){
-document.getElementById("destinationImage").src = destination.image;
- document.getElementById("destinationName").textContent = destination.name;
- document.getElementById("destinationCountry").textContent = destination.country
-document.getElementById("destinationDescription").textContent = destination.description
-document.getElementById("destinationBudget").textContent = destination.dailyBudget
-document.getElementById("destinationBestTime").textContent = destination.bestTime
-document.getElementById("travelType").textContent = destination.travelType
-const attractionsList = document.getElementById("attractionsList");
-destination.attractions.forEach(attraction => {
+if (destination) {
+  document.getElementById("destinationImage").src = destination.image;
+  document.getElementById("destinationName").textContent = destination.name;
+  document.getElementById("destinationCountry").textContent =
+    destination.country;
+  document.getElementById("destinationDescription").textContent =
+    destination.description;
+  document.getElementById("destinationBudget").textContent =
+    destination.dailyBudget;
+  document.getElementById("destinationBestTime").textContent =
+    destination.bestTime;
+  document.getElementById("travelType").textContent = destination.travelType;
+  const attractionsList = document.getElementById("attractionsList");
+  destination.attractions.forEach((attraction) => {
     const listElement = document.createElement("li");
-    listElement.textContent = attraction;
+     listElement.innerHTML = `
+      <i class="fa-solid fa-location-dot"></i><span>${attraction}</span>
+    `;
+    // listElement.textContent = attraction;
+    // <i class="fa-solid fa-location-dot"></i>
     attractionsList.appendChild(listElement);
-});
-}else {
-     document.getElementById("destination-content").innerHTML =
+  });
+  const localExperience = document.getElementById("localExperience");
+  destination.localExperiences.forEach((experience) => {
+    const listElement = document.createElement("li");
+    listElement.innerHTML = `
+      <i class="fa-regular fa-face-grin-stars"></i><span>${experience}</span>
+    `;
+    // listElement.textContent = experience;
+    localExperience.appendChild(listElement);
+  });
+  const travelTips = document.getElementById("travelTips");
+  destination.travelTips.forEach((tip) => {
+    const listElement = document.createElement("li");
+    listElement.innerHTML = `
+     <i class="fa-regular fa-lightbulb"></i><span>${tip}</span>
+    `;
+    // listElement.textContent = tip;
+    travelTips.appendChild(listElement);
+  });
+} else {
+  document.getElementById("destination-content").innerHTML =
     "<h2>Destination Not Found</h2><p>The destination you are looking for does not exist.</p>";
 }
-

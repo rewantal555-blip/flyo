@@ -444,7 +444,7 @@ li .service-links {
   background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
   padding: 25px 25px 15px;
   border-radius: 5px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 .destination-content h2 {
   color: #604c2e;
@@ -470,8 +470,7 @@ li .service-links {
   background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
   padding: 25px;
   border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
-}
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); }
 .info-item:first-child {
   font-size: 1.5rem;
 }
@@ -496,24 +495,23 @@ li .service-links {
   gap: 20px;
 }
 .destination-attractions {
-  background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
-  padding: 25px 25px 15px;
+  background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.10));
+  padding: 25px 5px 15px 10px;
   border-radius: 5px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: start;
 }
-
+.destination-attractions svg {
+  color: var(--primary-color);
+  margin-right: 5px;
+}
 .destination-attractions ul {
   color: var(--secondary-color);
-  line-height: 2;
+  line-height: 1.8;
   margin: 0 auto;
-  width: 200px;
- 
 }
 .destination-attractions ul li:hover {
- /* color: #604c2e; */
 font-weight: bolder;
-font-size: 1.5rem;
-  /* background-color: white; */
 }
 
 /* Plan a Trip Button */

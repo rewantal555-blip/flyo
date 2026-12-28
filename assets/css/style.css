@@ -442,8 +442,9 @@ li .service-links {
 .destination-details {
   margin-bottom: 30px;
   background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
-  padding: 25px;
+  padding: 25px 25px 15px;
   border-radius: 5px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
 }
 .destination-content h2 {
   color: #604c2e;
@@ -456,6 +457,7 @@ li .service-links {
   color: var(--secondary-color);
   line-height: 1.8;
   font-weight: 500;
+  margin: 0;
 }
 .destination-info {
   display: grid;
@@ -468,7 +470,7 @@ li .service-links {
   background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
   padding: 25px;
   border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
 }
 .info-item:first-child {
   font-size: 1.5rem;
@@ -488,10 +490,16 @@ li .service-links {
   margin-bottom: 0;
   font-weight: 500;
 }
+.travel-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 20px;
+}
 .destination-attractions {
   background: linear-gradient(#604c2e1a, rgba(255, 255, 255, 0.15));
   padding: 25px 25px 15px;
   border-radius: 5px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
 }
 
 .destination-attractions ul {

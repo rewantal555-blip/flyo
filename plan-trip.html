@@ -35,7 +35,7 @@
       <nav id="nav">
         <!-- Add menu-toggle class to make navbar responsive -->
         <ul class="nav-links">
-          <li><a href="index.html" >Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="#destinations">Destinations</a></li>
           <li class="dropdown">
             <button class="dropdown-toggle" id="service">Services</button>
@@ -51,7 +51,95 @@
         <a href="#contact" class="contact-btn">Contact Us</a>
       </nav>
     </header>
-   
+    <main>
+      <section id="plan-trip">
+        <div class="section-content">
+          <h1 class="section-heading">Plan Your Trip</h1>
+          <p class="section-para">Organize your next adventure with FlyO.</p>
+        </div>
+        <div class="plan-trip-content">
+          <form action="post" id="planForm">
+            <div class="form-group">
+              <!-- Trip Name -->
+              <label for="tripName">Trip Name</label>
+              <input
+                type="text"
+                id="tripName"
+                name="tripName"
+                placeholder="e.g. Summer Holiday"
+                required
+              />
+            </div>
+            <!-- Destinations -->
+            <div class="form-group">
+              <label for="tripDestination">Destination</label>
+              <select id="tripDestination" name="tripDestination" required>
+                <option value="">Select a destination</option>
+                <option value="cairo">Cairo, Egypt</option>
+                <option value="istanbul">Istanbul, Turkey</option>
+                <option value="rome">Rome, Italy</option>
+                <option value="london">London, United Kingdom</option>
+                <option value="barcelona">Barcelona, Spain</option>
+                <option value="crete">Crete, Greece</option>
+              </select>
+            </div>
+            <!-- Deprature Date -->
+            <div class="form-group">
+              <label for="departureDate">Departure Date</label>
+              <input
+                type="date"
+                id="departureDate"
+                name="departureDate"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <!-- Return Date -->
+              <label for="returnDate">Return Date</label>
+              <input type="date" id="returnDate" name="returnDate" required />
+            </div>
+            <!-- Number of travellers -->
+            <div class="form-group">
+              <label for="travellers">Number of Travellers</label>
+              <input
+                type="number"
+                id="travellers"
+                name="travellers"
+                min="1"
+                value="1"
+                required
+              />
+            </div>
+            <!-- Trip Budget -->
+            <div class="form-group">
+              <label for="tripBudget">Trip Budget</label>
+              <input
+                type="number"
+                id="tripBudget"
+                name="tripBudget"
+                placeholder="Enter your budget"
+                min="1"
+                required
+              />
+            </div>
+            <!-- Travel Notes -->
+            <div class="form-group">
+              <label for="travelNotes">Travel Notes</label>
+              <textarea
+                id="travelNotes"
+                name="travelNotes"
+                rows="4"
+                placeholder="Add any notes about your trip..."
+              ></textarea>
+            </div>
+            <!-- Save Trip Button -->
+            <button type="submit" class="btn" id="saveTripBtn">
+              Save Trip
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
     <!-- Font Awsome kit -->
     <script src="https://kit.fontawesome.com/5d4007c5b0.js"></script>
 
@@ -61,7 +149,7 @@
       integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
       crossorigin="anonymous"
     ></script>
-    
+
     <script src="./js/script.js"></script>
   </body>
 </html>

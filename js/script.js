@@ -252,13 +252,21 @@ const destinations = {
     ],
   },
 };
-// Get destination id from URL
-const urlDestination = new URLSearchParams(window.location.search);
-const destinationId = urlDestination.get("id");
-console.log(destinationId);
-console.log(destinations[destinationId]);
-// Get destination data
-const destination = destinations[destinationId];
+
+// Check if the destination details section exists
+const destinationContent = document.querySelector(".destination-content");
+
+if (destinationContent) {
+  // Get destination id from URL
+  const urlDestination = new URLSearchParams(window.location.search);
+  const destinationId = urlDestination.get("id");
+
+  console.log(destinationId);
+
+  // Get destination data
+  const destination = destinations[destinationId];
+
+  console.log(destination);
 // Display destination details
 if (destination) {
   document.getElementById("destinationImage").src = destination.image;
@@ -301,5 +309,5 @@ if (destination) {
     travelTips.appendChild(listElement);
   });
 } else {
-  document.querySelector(".destination-content").innerHTML="<h2>Destination Not Found</h2><p>The destination you are looking for does not exist.</p>";
-}
+  destinationContent.innerHTML =`<h2>Destination Not Found</h2><p>The destination you are looking for does not exist.</p>`;
+} }

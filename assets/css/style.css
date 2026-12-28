@@ -242,7 +242,7 @@ li .service-links {
   position: relative;
   z-index: 1;
   text-align: center;
-  padding: 100px 20px 50px;
+  padding: 60px 20px 50px;
   color: white;
   max-width: 800px;
 }
@@ -308,7 +308,7 @@ li .service-links {
 }
 .container-features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 20px;
 }
 .feature svg {

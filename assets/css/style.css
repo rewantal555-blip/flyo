@@ -527,3 +527,74 @@ font-weight: bolder;
   background-color: #246b45;
   transform: translateY(-3px);
 }
+/* Plan trip page */
+#plan-trip {
+  padding: 50px 8%;
+  background-color: #eee;
+}
+.plan-trip-content {
+    max-width: 800px;
+    margin: 0 auto 0;
+    padding: 35px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+/* form layout */
+#planForm {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+#planForm .form-group {
+  display: flex;
+    flex-direction: column;
+    gap: 9px;
+} 
+#planForm .form-group label {
+  font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+#planForm input,
+#planForm select,
+#planForm textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+#planForm textarea {
+  resize: none;
+  height: 200px;
+}
+#planForm input:focus,
+#planForm select:focus,
+#planForm textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(38, 126, 76, 0.12);
+}
+#planForm input::placeholder,
+#planForm textarea::placeholder {
+    color: #aaa;
+  }
+  #planForm  .btn {
+    width:100%;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    transition: 0.3 ease;
+    font-weight: 600;
+    padding: 14px;
+
+  }
+  #planForm  .btn:hover {
+    background-color: rgb(28, 100, 59);
+    transform: translateY(-2px);
+  }

@@ -301,6 +301,5 @@ if (destination) {
     travelTips.appendChild(listElement);
   });
 } else {
-  document.getElementById("destination-content").innerHTML =
-    "<h2>Destination Not Found</h2><p>The destination you are looking for does not exist.</p>";
+  document.querySelector(".destination-content").innerHTML="<h2>Destination Not Found</h2><p>The destination you are looking for does not exist.</p>";
 }

@@ -56,10 +56,13 @@ header,
 /* Navbar */
 header {
   width: 100%;
-  padding: 20px 8%;
+  padding: 10px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: fixed;
+  background-color: white;
+  z-index: 999;
 }
 .logo {
   font-size: 2rem;
@@ -284,9 +287,6 @@ li .service-links {
 @media screen and (max-width: 767px) {
   .hero-content h1 {
     font-size: 2rem;
-  }
-  #home .hero {
-    height: 70vh;
   }
 }
 /* Start How flyo works section */

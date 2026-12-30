@@ -93,7 +93,7 @@ const destinations = {
       "Egyptian Museum",
       "Khan El Khalili",
       "Cairo Citadel",
-       "Al-Azhar Park"
+      "Al-Azhar Park",
     ],
     localExperiences: [
       "Enjoy a traditional Egyptian meal.",
@@ -122,8 +122,8 @@ const destinations = {
       "Blue Mosque",
       "Topkapi Palace",
       "Grand Bazaar",
-       "Galata Tower",
-      "Bosphorus Strait"
+      "Galata Tower",
+      "Bosphorus Strait",
     ],
     localExperiences: [
       "Enjoy a traditional Turkish breakfast.",
@@ -147,8 +147,14 @@ const destinations = {
     bestTime: "April to June, September to October",
     dailyBudget: "£130",
     travelType: "Adventure",
-    attractions: ["Colosseum", "Trevi Fountain", "Vatican City", "Roman Forum","Pantheon",
-      "Piazza Navona"],
+    attractions: [
+      "Colosseum",
+      "Trevi Fountain",
+      "Vatican City",
+      "Roman Forum",
+      "Pantheon",
+      "Piazza Navona",
+    ],
     localExperiences: [
       "Taste authentic Italian pizza and pasta.",
       "Enjoy traditional Italian coffee.",
@@ -177,7 +183,7 @@ const destinations = {
       "Buckingham Palace",
       "British Museum",
       "Tower of London",
-      "Hyde Park"
+      "Hyde Park",
     ],
     localExperiences: [
       "Enjoy a traditional British afternoon tea.",
@@ -207,7 +213,7 @@ const destinations = {
       "Gothic Quarter",
       "Casa Batllo",
       "Barceloneta Beach",
-      "Montjuic"
+      "Montjuic",
     ],
     localExperiences: [
       "Enjoy traditional Spanish tapas.",
@@ -237,7 +243,7 @@ const destinations = {
       "Knossos Palace",
       "Samaria Gorge",
       "Chania Old Harbor",
-      "Rethymno Old Town"
+      "Rethymno Old Town",
     ],
     localExperiences: [
       "Relax on beautiful Mediterranean beaches.",
@@ -267,47 +273,67 @@ if (destinationContent) {
   const destination = destinations[destinationId];
 
   console.log(destination);
-// Display destination details
-if (destination) {
-  document.getElementById("destinationImage").src = destination.image;
-  document.getElementById("destinationName").textContent = destination.name;
-  document.getElementById("destinationCountry").textContent =
-    destination.country;
-  document.getElementById("destinationDescription").textContent =
-    destination.description;
-  document.getElementById("destinationBudget").textContent =
-    destination.dailyBudget;
-  document.getElementById("destinationBestTime").textContent =
-    destination.bestTime;
-  document.getElementById("travelType").textContent = destination.travelType;
-  const attractionsList = document.getElementById("attractionsList");
-  destination.attractions.forEach((attraction) => {
-    const listElement = document.createElement("li");
-     listElement.innerHTML = `
+  // Display destination details
+  if (destination) {
+    document.getElementById("destinationImage").src = destination.image;
+    document.getElementById("destinationName").textContent = destination.name;
+    document.getElementById("destinationCountry").textContent =
+      destination.country;
+    document.getElementById("destinationDescription").textContent =
+      destination.description;
+    document.getElementById("destinationBudget").textContent =
+      destination.dailyBudget;
+    document.getElementById("destinationBestTime").textContent =
+      destination.bestTime;
+    document.getElementById("travelType").textContent = destination.travelType;
+    const attractionsList = document.getElementById("attractionsList");
+    destination.attractions.forEach((attraction) => {
+      const listElement = document.createElement("li");
+      listElement.innerHTML = `
       <i class="fa-solid fa-location-dot"></i><span>${attraction}</span>
     `;
-    // listElement.textContent = attraction;
-    // <i class="fa-solid fa-location-dot"></i>
-    attractionsList.appendChild(listElement);
-  });
-  const localExperience = document.getElementById("localExperience");
-  destination.localExperiences.forEach((experience) => {
-    const listElement = document.createElement("li");
-    listElement.innerHTML = `
+      // listElement.textContent = attraction;
+      // <i class="fa-solid fa-location-dot"></i>
+      attractionsList.appendChild(listElement);
+    });
+    const localExperience = document.getElementById("localExperience");
+    destination.localExperiences.forEach((experience) => {
+      const listElement = document.createElement("li");
+      listElement.innerHTML = `
       <i class="fa-regular fa-face-grin-stars"></i><span>${experience}</span>
     `;
-    // listElement.textContent = experience;
-    localExperience.appendChild(listElement);
-  });
-  const travelTips = document.getElementById("travelTips");
-  destination.travelTips.forEach((tip) => {
-    const listElement = document.createElement("li");
-    listElement.innerHTML = `
+      // listElement.textContent = experience;
+      localExperience.appendChild(listElement);
+    });
+    const travelTips = document.getElementById("travelTips");
+    destination.travelTips.forEach((tip) => {
+      const listElement = document.createElement("li");
+      listElement.innerHTML = `
      <i class="fa-regular fa-lightbulb"></i><span>${tip}</span>
     `;
-    // listElement.textContent = tip;
-    travelTips.appendChild(listElement);
+      // listElement.textContent = tip;
+      travelTips.appendChild(listElement);
+    });
+  } else {
+    destinationContent.innerHTML = `<h2>Destination Not Found</h2><p>The destination you are looking for does not exist.</p>`;
+  }
+}
+// Plan trip page
+const planForm = document.getElementById("planForm");
+if (planForm) {
+  planForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    // get Data
+const trip = {
+  name: document.getElementById("tripName").value.trim(),
+  destination: document.getElementById("tripDestination").value,
+  deprature: document.getElementById("departureDate").value,
+  return: document.getElementById("returnDate").value,
+  travellers: Number(document.getElementById("travellers").value),
+  budget: Number(document.getElementById("tripBudget").value),
+  notes: document.getElementById("travelNotes").value.trim(),
+};
+console.log(trip);
+    console.log("Trip form submitted successfully!");
   });
-} else {
-  destinationContent.innerHTML =`<h2>Destination Not Found</h2><p>The destination you are looking for does not exist.</p>`;
-} }
+}

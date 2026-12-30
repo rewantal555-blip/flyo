@@ -324,16 +324,33 @@ if (planForm) {
   planForm.addEventListener("submit", function (event) {
     event.preventDefault();
     // get Data
-const trip = {
-  name: document.getElementById("tripName").value.trim(),
-  destination: document.getElementById("tripDestination").value,
-  deprature: document.getElementById("departureDate").value,
-  return: document.getElementById("returnDate").value,
-  travellers: Number(document.getElementById("travellers").value),
-  budget: Number(document.getElementById("tripBudget").value),
-  notes: document.getElementById("travelNotes").value.trim(),
-};
-console.log(trip);
-    console.log("Trip form submitted successfully!");
+    const trip = {
+      name: document.getElementById("tripName").value.trim(),
+      destination: document.getElementById("tripDestination").value,
+      departure: document.getElementById("departureDate").value,
+      return: document.getElementById("returnDate").value,
+      travellers: Number(document.getElementById("travellers").value),
+      budget: Number(document.getElementById("tripBudget").value),
+      notes: document.getElementById("travelNotes").value.trim(),
+    };
+    // Get Previously Saved Trips
+    let trips = JSON.parse(localStorage.getItem("trips")) || [];
+
+    // Make Sure Trips Is An Array
+    if (!Array.isArray(trips)) {
+      trips = [];
+    }
+
+    // Add New Trip
+    trips.push(trip);
+
+    // Save Trips In LocalStorage
+    localStorage.setItem("trips", JSON.stringify(trips));
+
+    // Success Message
+    alert("Your trip has been saved successfully!");
+
+    // Reset Form
+    planForm.reset();
   });
 }

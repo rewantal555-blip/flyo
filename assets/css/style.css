@@ -34,6 +34,7 @@ a {
 .section-content {
   padding-bottom: 30px;
   text-align: center;
+  padding-top: 25px;
 }
 .section-heading {
   color: var(--primary-color);
@@ -51,7 +52,7 @@ header,
 #destinations,
 #features,
 #contact {
-  padding: 80px 8%;
+  padding: 50px 8%;
 }
 /* Navbar */
 header {
@@ -290,10 +291,6 @@ li .service-links {
   }
 }
 /* Start How flyo works section */
-#features {
-  padding: 80px 8%;
-}
-
 .feature {
   text-align: center;
   padding: 20px;
@@ -529,7 +526,7 @@ font-weight: bolder;
 }
 /* Plan trip page */
 #plan-trip {
-  padding: 50px 8%;
+  padding: 60px 8%;
   background-color: #eee;
 }
 .plan-trip-content {
@@ -597,4 +594,9 @@ font-weight: bolder;
   #planForm  .btn:hover {
     background-color: rgb(28, 100, 59);
     transform: translateY(-2px);
+  }
+  /* my trips Page */
+  #saved-trips {
+    padding: 60px 8%;
+    background-color: #eee;
   }

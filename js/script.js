@@ -354,3 +354,11 @@ if (planForm) {
     planForm.reset();
   });
 }
+// Validate trip dates
+const departureDate = document.getElementById("departureDate");
+const returnDate =document.getElementById("returnDate");
+if( departureDate && returnDate){
+ departureDate.addEventListener("change",function(){
+   returnDate.min = departureDate.value
+ });
+}  

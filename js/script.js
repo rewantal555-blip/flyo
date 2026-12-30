@@ -362,3 +362,26 @@ if( departureDate && returnDate){
    returnDate.min = departureDate.value
  });
 }  
+// My trips page
+const tripsContainer = document.getElementById("tripsContainer");
+if(tripsContainer){
+  const savedTrips = JSON.parse(localStorage.getItem("trips")) || [];
+  if(!Array.isArray(savedTrips)){
+     const savedTrips =[];
+  }
+  console.log(savedTrips);
+  savedTrips.forEach(function(trip){
+    const tripCard = document.createElement("div");
+    tripCard.classList.add("trip-card");
+    tripCard.innerHTML =` <h3>${trip.name}</h3>
+      <p><strong>Destination:</strong> ${trip.destination}</p>
+         <p><strong>Departure:</strong> ${trip.departure}</p>
+            <p><strong>Return:</strong> ${trip.return}</p>
+               <p><strong>Travellers:</strong> ${trip.travellers}</p>
+                  <p><strong>Budget:</strong> ${trip.budget}</p>
+                     <p><strong>Notes:</strong> ${trip.notes}</p>
+    `
+      tripsContainer.appendChild(tripCard);
+  });
+
+}

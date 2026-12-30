@@ -34,7 +34,7 @@ a {
 .section-content {
   padding-bottom: 30px;
   text-align: center;
-  padding-top: 25px;
+  padding-top: 35px;
 }
 .section-heading {
   color: var(--primary-color);
@@ -602,7 +602,7 @@ font-weight: bolder;
   }
 #tripsContainer {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
   gap: 20px;
 
 }

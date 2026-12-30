@@ -325,6 +325,8 @@ if (planForm) {
     event.preventDefault();
     // get Data
     const trip = {
+      // generate a unique ID for each trip
+      id: Date.now(),
       name: document.getElementById("tripName").value.trim(),
       destination: document.getElementById("tripDestination").value,
       departure: document.getElementById("departureDate").value,
@@ -356,32 +358,52 @@ if (planForm) {
 }
 // Validate trip dates
 const departureDate = document.getElementById("departureDate");
-const returnDate =document.getElementById("returnDate");
-if( departureDate && returnDate){
- departureDate.addEventListener("change",function(){
-   returnDate.min = departureDate.value
- });
-}  
+const returnDate = document.getElementById("returnDate");
+if (departureDate && returnDate) {
+  departureDate.addEventListener("change", function () {
+    returnDate.min = departureDate.value;
+  });
+}
 // My trips page
 const tripsContainer = document.getElementById("tripsContainer");
-if(tripsContainer){
-  const savedTrips = JSON.parse(localStorage.getItem("trips")) || [];
-  if(!Array.isArray(savedTrips)){
-     const savedTrips =[];
+if (tripsContainer) {
+  let savedTrips = JSON.parse(localStorage.getItem("trips")) || [];
+  if (!Array.isArray(savedTrips)) {
+    savedTrips = [];
   }
   console.log(savedTrips);
-  savedTrips.forEach(function(trip){
+  savedTrips.forEach(function (trip) {
     const tripCard = document.createElement("div");
     tripCard.classList.add("trip-card");
-    tripCard.innerHTML =` <h3>${trip.name}</h3>
+    tripCard.innerHTML = ` <h3>${trip.name}</h3>
       <p><strong>Destination:</strong> ${trip.destination}</p>
          <p><strong>Departure:</strong> ${trip.departure}</p>
             <p><strong>Return:</strong> ${trip.return}</p>
                <p><strong>Travellers:</strong> ${trip.travellers}</p>
                   <p><strong>Budget:</strong> ${trip.budget}</p>
                      <p><strong>Notes:</strong> ${trip.notes}</p>
-    `
-      tripsContainer.appendChild(tripCard);
-  });
+                     <button class="delete-trip-btn" data-id="${trip.id}" >Delete Trip</button>
+    `;
+    tripsContainer.appendChild(tripCard);
+    const deleteBtn = tripCard.querySelector(".delete-trip-btn");
+    deleteBtn.addEventListener("click", function () {
+      const tripId = Number(this.dataset.id);
+      console.log("Raw ID:", this.dataset.id);
+      console.log("Trip ID:", tripId);
+      console.log("Current Trip:", trip);
+      let updatedTrips = JSON.parse(localStorage.getItem("trips")) || [];
+      console.log("Updated Trips:", JSON.parse(localStorage.getItem("trips")));
+      console.log("Button ID:", tripId);
+      console.log(
+        "Saved Trip ID:",
+        updatedTrips.map((trip) => trip.id),
+      );
+      updatedTrips = updatedTrips.filter(function (trip) {
+        return trip.id !== tripId;
+      });
+      localStorage.setItem("trips", JSON.stringify(updatedTrips));
 
+      tripCard.remove();
+    });
+  });
 }

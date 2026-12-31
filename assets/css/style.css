@@ -253,12 +253,12 @@ li .service-links {
 .hero-content h1 {
   font-size: 3rem;
   margin-bottom: 20px;
-  line-height: 1.2;
+  /* line-height: 1.2; */
   font-weight: 700;
   font-family: var(--secondary-font);
 }
 .hero-content p {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   margin-bottom: 30px;
   line-height: 1.7;
 }

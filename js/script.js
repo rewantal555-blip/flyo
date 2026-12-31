@@ -437,6 +437,13 @@ if (tripsContainer) {
     // Delete Button
     const deleteBtn = tripCard.querySelector(".delete-trip-btn");
     deleteBtn.addEventListener("click", function () {
+      const confirmDelete = confirm(
+        "Are you sure you want to delete this trip?",
+      );
+
+      if (!confirmDelete) {
+        return;
+      }
       const tripId = Number(this.dataset.id);
       console.log("Raw ID:", this.dataset.id);
       console.log("Trip ID:", tripId);

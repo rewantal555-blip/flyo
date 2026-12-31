@@ -344,15 +344,15 @@ if (planForm) {
     }
 
     // Add New Trip
-   const existingTripIndex = trips.findIndex(function(savedTrip) {
-    return savedTrip.id === trip.id;
-});
+    const existingTripIndex = trips.findIndex(function (savedTrip) {
+      return savedTrip.id === trip.id;
+    });
 
-if (existingTripIndex !== -1) {
-    trips[existingTripIndex] = trip;
-} else {
-    trips.push(trip);
-}
+    if (existingTripIndex !== -1) {
+      trips[existingTripIndex] = trip;
+    } else {
+      trips.push(trip);
+    }
 
     // Save Trips In LocalStorage
     localStorage.setItem("trips", JSON.stringify(trips));
@@ -376,14 +376,12 @@ const urlParams = new URLSearchParams(window.location.search);
 const editTripId = Number(urlParams.get("id"));
 
 if (editTripId) {
+  const trips = JSON.parse(localStorage.getItem("trips")) || [];
 
-    const trips = JSON.parse(localStorage.getItem("trips")) || [];
-
-    const tripToEdit = trips.find(function(trip) {
-        return trip.id === editTripId;
-    });
-    if (tripToEdit) {
-
+  const tripToEdit = trips.find(function (trip) {
+    return trip.id === editTripId;
+  });
+  if (tripToEdit) {
     document.getElementById("tripName").value = tripToEdit.name;
 
     document.getElementById("tripDestination").value = tripToEdit.destination;
@@ -397,12 +395,10 @@ if (editTripId) {
     document.getElementById("tripBudget").value = tripToEdit.budget;
 
     document.getElementById("travelNotes").value = tripToEdit.notes;
-
-}
-
-    console.log(tripToEdit); 
-
   }
+
+  console.log(tripToEdit);
+}
 // My trips page
 const tripsContainer = document.getElementById("tripsContainer");
 if (tripsContainer) {
@@ -410,7 +406,15 @@ if (tripsContainer) {
   if (!Array.isArray(savedTrips)) {
     savedTrips = [];
   }
-  console.log(savedTrips);
+  if (savedTrips.length === 0) {
+    tripsContainer.innerHTML = `
+        <div class="empty-trips">
+            <h3>No Trips Yet!</h3>
+            <p>You haven't planned any trips yet. Start planning your next adventure!</p>
+            <a href="plan-trip.html" class="btn">Plan a Trip</a>
+        </div>
+    `;
+  }
   savedTrips.forEach(function (trip) {
     const tripCard = document.createElement("div");
     tripCard.classList.add("trip-card");
@@ -429,7 +433,7 @@ if (tripsContainer) {
                      
     `;
     tripsContainer.appendChild(tripCard);
-   
+
     // Delete Button
     const deleteBtn = tripCard.querySelector(".delete-trip-btn");
     deleteBtn.addEventListener("click", function () {
@@ -451,13 +455,11 @@ if (tripsContainer) {
 
       tripCard.remove();
     });
-     // Edit Button
+    // Edit Button
     const editBtn = tripCard.querySelector(".edit-trip-btn");
     editBtn.addEventListener("click", function () {
       const tripId = Number(this.dataset.id);
-       window.location.href = `plan-trip.html?id=${tripId}`;
-
+      window.location.href = `plan-trip.html?id=${tripId}`;
     });
   });
-
 }

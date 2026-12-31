@@ -326,7 +326,7 @@ if (planForm) {
     // get Data
     const trip = {
       // generate a unique ID for each trip
-      id: Date.now(),
+      id: editTripId || Date.now(),
       name: document.getElementById("tripName").value.trim(),
       destination: document.getElementById("tripDestination").value,
       departure: document.getElementById("departureDate").value,
@@ -344,7 +344,15 @@ if (planForm) {
     }
 
     // Add New Trip
+   const existingTripIndex = trips.findIndex(function(savedTrip) {
+    return savedTrip.id === trip.id;
+});
+
+if (existingTripIndex !== -1) {
+    trips[existingTripIndex] = trip;
+} else {
     trips.push(trip);
+}
 
     // Save Trips In LocalStorage
     localStorage.setItem("trips", JSON.stringify(trips));
@@ -364,6 +372,37 @@ if (departureDate && returnDate) {
     returnDate.min = departureDate.value;
   });
 }
+const urlParams = new URLSearchParams(window.location.search);
+const editTripId = Number(urlParams.get("id"));
+
+if (editTripId) {
+
+    const trips = JSON.parse(localStorage.getItem("trips")) || [];
+
+    const tripToEdit = trips.find(function(trip) {
+        return trip.id === editTripId;
+    });
+    if (tripToEdit) {
+
+    document.getElementById("tripName").value = tripToEdit.name;
+
+    document.getElementById("tripDestination").value = tripToEdit.destination;
+
+    document.getElementById("departureDate").value = tripToEdit.departure;
+
+    document.getElementById("returnDate").value = tripToEdit.return;
+
+    document.getElementById("travellers").value = tripToEdit.travellers;
+
+    document.getElementById("tripBudget").value = tripToEdit.budget;
+
+    document.getElementById("travelNotes").value = tripToEdit.notes;
+
+}
+
+    console.log(tripToEdit); 
+
+  }
 // My trips page
 const tripsContainer = document.getElementById("tripsContainer");
 if (tripsContainer) {
@@ -382,9 +421,16 @@ if (tripsContainer) {
                <p><strong>Travellers:</strong> ${trip.travellers}</p>
                   <p><strong>Budget:</strong> ${trip.budget}</p>
                      <p><strong>Notes:</strong> ${trip.notes}</p>
-                     <button class="delete-trip-btn" data-id="${trip.id}" >Delete Trip</button>
+                     
+                     <div class= "btn-container">
+                      <button class=" edit-trip-btn trip-btn" data-id="${trip.id}" >Edit Trip</button>
+                     <button class="delete-trip-btn trip-btn" data-id="${trip.id}" >Delete Trip</button>
+                     </div>
+                     
     `;
     tripsContainer.appendChild(tripCard);
+   
+    // Delete Button
     const deleteBtn = tripCard.querySelector(".delete-trip-btn");
     deleteBtn.addEventListener("click", function () {
       const tripId = Number(this.dataset.id);
@@ -405,5 +451,13 @@ if (tripsContainer) {
 
       tripCard.remove();
     });
+     // Edit Button
+    const editBtn = tripCard.querySelector(".edit-trip-btn");
+    editBtn.addEventListener("click", function () {
+      const tripId = Number(this.dataset.id);
+       window.location.href = `plan-trip.html?id=${tripId}`;
+
+    });
   });
+
 }

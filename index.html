@@ -29,7 +29,11 @@
       <a href="index.html" class="logo"
         ><i class="fa-solid fa-plane-departure"></i>Fly<span>O</span></a
       >
-      <button class="menu-toggle" id="menuToggle"  aria-label="Toggle navigation"> 
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+      >
         <i class="fa-solid fa-bars"></i>
       </button>
       <nav id="nav">
@@ -46,7 +50,7 @@
               <li><a href="#recommendations">Recommendations</a></li>
             </ul>
           </li>
-           <li><a href="save-trips.html">My Trips</a></li>
+          <li><a href="save-trips.html">My Trips</a></li>
         </ul>
         <a href="#contact" class="contact-btn">Contact Us</a>
       </nav>
@@ -55,12 +59,10 @@
       <section id="home">
         <div class="hero">
           <div class="hero-content">
-            <h1>Discover. Plan. Travel. All in One Place.</h1>
+            <h1>Dream It. Plan It. Explore It.</h1>
             <p>
-              Find your perfect destination, organize your trips, and manage
-              your travel budget with <br /><span
-                >FlyO</span
-              >
+              Find your ideal destination, plan your trips, and manage your
+              travel budget — all in one place with <br /><span>FlyO</span>
             </p>
             <a href="#destinations" class="btn">Get Started</a>
           </div>
@@ -125,33 +127,31 @@
             world.
           </p>
         </div>
-          <!-- Search and Filters -->
-    <div class="destination-filters">
+        <!-- Search and Filters -->
+        <div class="destination-filters">
+          <input
+            type="text"
+            id="destinationSearch"
+            placeholder="Search destinations..."
+          />
 
-      <input
-        type="text"
-        id="destinationSearch"
-        placeholder="Search destinations..."
-      >
+          <select id="regionFilter">
+            <option value="">All Regions</option>
+            <option value="Europe">Europe</option>
+            <option value="Asia">Asia</option>
+            <option value="Africa">Africa</option>
+          </select>
 
-      <select id="regionFilter">
-        <option value="">All Regions</option>
-        <option value="Europe">Europe</option>
-        <option value="Asia">Asia</option>
-        <option value="Africa">Africa</option>
-      </select>
-
-      <select id="typeFilter">
-        <option value="">All Travel Types</option>
-        <option value="Adventure">Adventure</option>
-        <option value="Culture">Culture</option>
-        <option value="Relaxation">Relaxation</option>
-      </select>
-
-    </div>
+          <select id="typeFilter">
+            <option value="">All Travel Types</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Culture">Culture</option>
+            <option value="Relaxation">Relaxation</option>
+          </select>
+        </div>
         <div class="row">
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card"  data-region="Africa" data-type="Culture">
+            <div class="card" data-region="Africa" data-type="Culture">
               <img
                 src="assets/images/cairo1.webp"
                 alt="Tourists ride camels across the sandy desert near the pyramids of Giza, with local riders guiding them beneath a partly cloudy sky."
@@ -164,7 +164,7 @@
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                   <span>Average Budget: <span>£60 / day</span></span>
+                  <span>Average Budget: <span>£60 / day</span></span>
                 </div>
               </div>
               <a class="btn" href="destinations.html?id=cairo">
@@ -174,7 +174,7 @@
             </div>
           </div>
           <div class="col-md-6 col-lg-4 mb-3">
-            <div class="card"  data-region="Asia" data-type="Culture">
+            <div class="card" data-region="Asia" data-type="Culture">
               <img
                 src="assets/images/istanbul.webp"
                 alt="The domes and tall minarets of the Süleymaniye Mosque rise above historic buildings and a hillside in Istanbul, while boats rest along the waterfront beneath a bright blue sky and fluffy clouds."
@@ -256,7 +256,7 @@
                 </p>
                 <div class="destination-budget">
                   <i class="fa-solid fa-wallet"></i>
-                   <span>Average Budget: <span>£110 / day</span></span>
+                  <span>Average Budget: <span>£110 / day</span></span>
                 </div>
               </div>
               <a class="btn" href="destinations.html?id=crete">
@@ -300,7 +300,7 @@
       integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
       crossorigin="anonymous"
     ></script>
-    
+
     <script src="./js/script.js"></script>
   </body>
 </html>

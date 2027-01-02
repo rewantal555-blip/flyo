@@ -334,6 +334,7 @@ if (planForm) {
       travellers: Number(document.getElementById("travellers").value),
       budget: Number(document.getElementById("tripBudget").value),
       notes: document.getElementById("travelNotes").value.trim(),
+      currency: document.getElementById("currency").value
     };
     // Get Previously Saved Trips
     let trips = JSON.parse(localStorage.getItem("trips")) || [];
@@ -395,6 +396,7 @@ if (editTripId) {
     document.getElementById("tripBudget").value = tripToEdit.budget;
 
     document.getElementById("travelNotes").value = tripToEdit.notes;
+    document.getElementById("currency").value = tripToEdit.currency;
   }
 
   console.log(tripToEdit);
@@ -423,7 +425,7 @@ if (tripsContainer) {
          <p><strong>Departure:</strong> ${trip.departure}</p>
             <p><strong>Return:</strong> ${trip.return}</p>
                <p><strong>Travellers:</strong> ${trip.travellers}</p>
-                  <p><strong>Budget:</strong> ${trip.budget}</p>
+                  <p><strong>Budget:</strong> ${trip.budget} ${trip.currency}</p>
                      <p><strong>Notes:</strong> ${trip.notes}</p>
                      
                      <div class= "btn-container">

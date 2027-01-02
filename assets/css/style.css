@@ -305,8 +305,8 @@ li .service-links {
 }
 .container-features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
 }
 .feature svg {
   font-size: 40px;
